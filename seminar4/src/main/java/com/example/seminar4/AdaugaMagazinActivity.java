@@ -36,6 +36,7 @@ public class AdaugaMagazinActivity extends AppCompatActivity {
         EditText etSuprafata = findViewById(R.id.etSuprafata);
         Spinner spnOras = findViewById(R.id.spnOras);
         RadioButton rbAlimentar = findViewById(R.id.rbAlimentar);
+        RadioButton rbElectronice = findViewById(R.id.rbElectronice);
         CheckBox cbParcare = findViewById(R.id.cbParcare);
         Switch swNonStop = findViewById(R.id.swNonStop);
         RatingBar rbRating = findViewById(R.id.rbRating);
@@ -44,6 +45,31 @@ public class AdaugaMagazinActivity extends AppCompatActivity {
         String[] orase = {"Bucuresti", "Cluj", "Iasi"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, orase);
         spnOras.setAdapter(adapter);
+
+        Intent it = getIntent();
+        if (it.hasExtra("magazin")) {
+            Magazin magazin = it.getParcelableExtra("magazin");
+
+            etDenumire.setText(magazin.getDenumire());
+            etNrAngajati.setText(String.valueOf(magazin.getNrAngajati()));
+            etSuprafata.setText(String.valueOf(magazin.getSuprafata()));
+
+            for (int i = 0; i < orase.length; i++) {
+                if (orase[i].equals(magazin.getOras())) {
+                    spnOras.setSelection(i);
+                }
+            }
+
+            if (magazin.getTip().equals("Alimentar")) {
+                rbAlimentar.setChecked(true);
+            } else {
+                rbElectronice.setChecked(true);
+            }
+
+            cbParcare.setChecked(magazin.isAreParcare());
+            swNonStop.setChecked(magazin.isNonStop());
+            rbRating.setRating(magazin.getRating());
+        }
 
         btnSalvare.setOnClickListener(v -> {
             if (etDenumire.getText().toString().isEmpty()

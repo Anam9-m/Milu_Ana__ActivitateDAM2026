@@ -1,21 +1,22 @@
 package com.example.seminar4;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
+
 import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import java.util.List;
 
 public class ListaMagazineActivity extends AppCompatActivity {
 
-    private List<Magazin>magazine=null;
+
   private int idModificat=0;
   private MagazinAdapter adapter=null;
 
@@ -33,8 +34,7 @@ public class ListaMagazineActivity extends AppCompatActivity {
 
         ListView lvMagazine = findViewById(R.id.lvMagazine);
 
-        ArrayAdapter<Magazin> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, MainActivity.magazine);
+        adapter = new MagazinAdapter(MainActivity.magazine, getApplicationContext(), R.layout.row_magazin);
         lvMagazine.setAdapter(adapter);
 
         lvMagazine.setOnItemClickListener((parent, view, position, id) -> {
@@ -42,11 +42,23 @@ public class ListaMagazineActivity extends AppCompatActivity {
             Toast.makeText(this, magazin.toString(), Toast.LENGTH_LONG).show();
         });
 
-        lvMagazine.setOnItemLongClickListener((parent, view, position, id) -> {
-            MainActivity.magazine.remove(position);
-            adapter.notifyDataSetChanged();
-            Toast.makeText(this, "Magazin sters", Toast.LENGTH_SHORT).show();
-            return true;
+        lvMagazine.setOnItemClickListener((parent, view, position, id) -> {
+            Intent intentModifica = new Intent(getApplicationContext(), AdaugaMagazinActivity.class);
+            intentModifica.putExtra("magazin", MainActivity.magazine.get(position));
+            idModificat = position;
+            startActivityForResult(intentModifica, 209);
+            Toast.makeText(this, MainActivity.magazine.get(position).toString(), Toast.LENGTH_SHORT).show();
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == RESULT_OK) {
+            if (requestCode == 209) {
+                MainActivity.magazine.set(idModificat, data.getParcelableExtra("magazin"));
+                adapter.notifyDataSetChanged();
+            }
+        }
     }
 }

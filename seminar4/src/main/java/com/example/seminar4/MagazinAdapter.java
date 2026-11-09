@@ -33,7 +33,7 @@ public class MagazinAdapter extends BaseAdapter {
 
     @Override
     public long getItemId(int position) {
-        return 0;
+        return position;
     }
 
     @Override
@@ -44,6 +44,14 @@ public class MagazinAdapter extends BaseAdapter {
         TextView orasTV=v.findViewById(R.id.orasTV);
         TextView tipTV=v.findViewById(R.id.tipTV);
         TextView nrAngajatiTV=v.findViewById(R.id.nrAngajatiTV);
+
+        Magazin magazin = (Magazin) getItem(position);
+
+        denumireTV.setText(magazin.getDenumire());
+        orasTV.setText("Oras: " + magazin.getOras());
+        tipTV.setText("Tip: " + magazin.getTip());
+        nrAngajatiTV.setText("Angajati: " + magazin.getNrAngajati());
+
 
         return v;
     }
