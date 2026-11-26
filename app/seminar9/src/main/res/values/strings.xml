@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">seminar 9</string>
+    <string name="adauga">Adauga</string>
+    <string name="ex_ana">ex: Ana</string>
+    <string name="nume">Nume:</string>
+    <string name="nume_oras">Nume oras:</string>
+    <string name="ex_bucharest">ex: Bucharest</string>
+    <string name="cautati">Cautati</string>
+    <string name="rezultate">Rezultate</string>
+    <string name="optiuni">Optiuni:</string>
+
+    <string-array name="optiuni_zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>
