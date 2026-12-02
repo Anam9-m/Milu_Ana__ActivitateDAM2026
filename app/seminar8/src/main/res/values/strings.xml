@@ -1,4 +1,13 @@
 <resources>
     <string name="app_name">Seminar 8</string>
     <string name="vezi_imaginea">Vezi imaginea</string>
+    <string name="imaginile">Imaginile:</string>
+    <string name="sterge_tot">Sterge tot</string>
+    <string name="cauta">Cauta</string>
+    <string name="cauta_dupa_text">Cauta dupa text</string>
+    <string name="sterge_tott">Sterge tot</string>
+    <string name="adauga">Adauga</string>
+    <string name="cautaa">Cauta</string>
+    <string name="cautati_o_imagine">Cautati o imagine:</string>
+    <string name="sterge">Sterge</string>
 </resources>

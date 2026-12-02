@@ -4,54 +4,40 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
-
+import androidx.annotation.NonNull;
 import java.util.List;
 
-public class ImagineAdapter extends BaseAdapter {
+public class ImagineAdapter extends ArrayAdapter<ImaginiMagazin> {
 
-    private Context ctx;
-    private int resursaLayout;
-    private List<ImaginiMagazin> lista = null;
-
+    private final Context ctx;
+    private final int resursaLayout;
 
     public ImagineAdapter(Context ctx, int resursaLayout, List<ImaginiMagazin> lista) {
-
+        super(ctx, resursaLayout, lista);
         this.ctx = ctx;
         this.resursaLayout = resursaLayout;
-        this.lista = lista;
     }
 
-
+    @NonNull
     @Override
-    public int getCount() {
-        return lista.size();
-    }
-
-    @Override
-    public Object getItem(int position) {
-        return lista.get(position);
-    }
-
-    @Override
-    public long getItemId(int position) {
-        return position;
-    }
-
-
-    @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        LayoutInflater inflater = LayoutInflater.from(ctx);
-        View v = inflater.inflate(resursaLayout, parent, false);
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+        View v = convertView;
+        if (v == null) {
+            v = LayoutInflater.from(ctx).inflate(resursaLayout, parent, false);
+        }
         ImageView imagineIV = v.findViewById(R.id.ivImagine);
-        TextView textTV = v.findViewById(R.id.imagineTV);
-        ImaginiMagazin item = (ImaginiMagazin) getItem(position);
+        TextView textTV = v.findViewById(R.id.tvText);
+        ImaginiMagazin item = getItem(position);
 
         textTV.setText(item.getTextAfisat());
-        imagineIV.setImageBitmap(item.getImagine());
-
+        if (item.getImagine() != null) {
+            imagineIV.setImageBitmap(item.getImagine());
+        } else {
+            imagineIV.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
         return v;
     }
 }
