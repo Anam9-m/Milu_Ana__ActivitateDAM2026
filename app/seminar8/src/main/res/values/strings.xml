@@ -10,4 +10,8 @@
     <string name="cautaa">Cauta</string>
     <string name="cautati_o_imagine">Cautati o imagine:</string>
     <string name="sterge">Sterge</string>
+    <string name="url_imagine">URL imagine</string>
+    <string name="text_afisat">Text afisat</string>
+    <string name="link_pagina">Link pagina</string>
+    <string name="salveaza">Salveaza</string>
 </resources>
